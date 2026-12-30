@@ -20,3 +20,19 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - name: Build and start the Compose stack
+        run: docker compose up --build --detach
+      - name: Check the API and MongoDB
+        run: |
+          curl --fail --silent --show-error --retry 15 --retry-connrefused --retry-delay 2 http://localhost:5001/api/health
+          echo
+          curl --fail --silent --show-error http://localhost:5001/api/courses
+          echo
+          docker compose ps
+          docker stats --no-stream $(docker compose ps --quiet)
+      - name: Show service logs
+        if: always()
+        run: docker compose logs --no-color server
+      - name: Stop the Compose stack
+        if: always()
+        run: docker compose down --volumes
