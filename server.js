@@ -9,7 +9,7 @@ app.get('/', (req, res) => {
     res.send('Course Management API is running');
 });
 app.get('/api/health', (req, res) => {
-    res.status(503).json({ status: 'ok' });
+    res.status(200).json({ status: 'ok' });
 });
 app.use('/api/courses', courseRouter);
 
