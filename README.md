@@ -7,14 +7,14 @@ This lab runs the Express and MongoDB Course API with Docker Compose and checks 
 Run these commands from the repository root with Docker Desktop running.
 
 ```powershell
-docker compose up --build -d
+docker compose up --build --wait --wait-timeout 90
 docker compose ps
 docker compose logs server
 curl.exe -i http://localhost:5001/api/health
 curl.exe http://localhost:5001/api/courses
 ```
 
-The API listens on container port **5000**, mapped to **5001** on the host. Compose waits for MongoDB to answer a ping before starting the API. MongoDB data is stored in the `mongo-data` named volume. Run `docker compose down` to stop the services.
+The API listens on container port **5000**, mapped to **5001** on the host. Compose waits for MongoDB to answer a ping before starting the API, then waits for the API health endpoint. MongoDB data is stored in the `mongo-data` named volume. Run `docker compose down` to stop the services.
 
 The course API exposes `GET /api/courses`, `POST /api/courses`, and `GET`, `PUT`, and `DELETE` on `/api/courses/:id`.
 
